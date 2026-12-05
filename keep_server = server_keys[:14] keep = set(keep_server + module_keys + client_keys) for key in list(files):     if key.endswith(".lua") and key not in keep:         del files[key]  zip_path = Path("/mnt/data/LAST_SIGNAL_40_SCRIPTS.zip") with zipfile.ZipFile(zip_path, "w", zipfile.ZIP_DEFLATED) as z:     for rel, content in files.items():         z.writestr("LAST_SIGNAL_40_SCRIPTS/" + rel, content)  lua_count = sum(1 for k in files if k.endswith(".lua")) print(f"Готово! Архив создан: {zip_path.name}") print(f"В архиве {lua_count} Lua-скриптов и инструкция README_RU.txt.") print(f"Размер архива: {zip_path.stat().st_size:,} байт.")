@@ -1,0 +1,15 @@
+keep_server = server_keys[:14]
+keep = set(keep_server + module_keys + client_keys)
+for key in list(files):
+    if key.endswith(".lua") and key not in keep:
+        del files[key]
+
+zip_path = Path("/mnt/data/LAST_SIGNAL_40_SCRIPTS.zip")
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    for rel, content in files.items():
+        z.writestr("LAST_SIGNAL_40_SCRIPTS/" + rel, content)
+
+lua_count = sum(1 for k in files if k.endswith(".lua"))
+print(f"Готово! Архив создан: {zip_path.name}")
+print(f"В архиве {lua_count} Lua-скриптов и инструкция README_RU.txt.")
+print(f"Размер архива: {zip_path.stat().st_size:,} байт.")
